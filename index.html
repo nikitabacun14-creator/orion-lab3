@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЛР №3 — участники наблюдений</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="wrap header__inner">
+        <p class="header__logo">Астро&nbsp;клуб «Орион»</p>
+        <nav class="header__nav">
+            <a href="#team">Участники</a>
+            <a href="#slider">Галерея</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+    <!-- ================= Таблица + форма ================= -->
+    <section class="wrap section" id="team">
+        <h1>Участники наблюдений</h1>
+        <p class="section__lead">
+            Записывайтесь в список: заполните форму и нажмите «Добавить».
+            Список сохраняется в браузере, поэтому после перезагрузки страницы
+            он останется таким, каким вы его оставили.
+        </p>
+
+        <!-- Форма добавления -->
+        <form class="form" id="addForm" novalidate>
+            <div class="form__row">
+                <div class="form__field">
+                    <label class="form__label" for="name">Имя</label>
+                    <input class="form__input" type="text" id="name" name="name" placeholder="Иван Петров">
+                    <p class="form__error" id="nameError"></p>
+                </div>
+
+                <div class="form__field">
+                    <label class="form__label" for="email">Email</label>
+                    <input class="form__input" type="text" id="email" name="email" placeholder="ivan@mail.ru">
+                    <p class="form__error" id="emailError"></p>
+                </div>
+
+                <div class="form__field">
+                    <label class="form__label" for="phone">Телефон</label>
+                    <input class="form__input" type="text" id="phone" name="phone" placeholder="+7 900 123-45-67">
+                    <p class="form__error" id="phoneError"></p>
+                </div>
+            </div>
+
+            <div class="form__actions">
+                <button class="button" type="submit">Добавить</button>
+                <p class="form__message" id="formMessage"></p>
+            </div>
+        </form>
+
+        <!-- Таблица участников -->
+        <div class="table-wrap">
+            <table class="table" id="teamTable">
+                <thead>
+                    <tr>
+                        <th>Имя</th>
+                        <th>Email</th>
+                        <th>Телефон</th>
+                        <th>Действие</th>
+                    </tr>
+                </thead>
+                <tbody id="teamBody">
+                    <!-- строки строятся скриптом из localStorage -->
+                </tbody>
+            </table>
+        </div>
+
+        <p class="section__hint">
+            Всего участников: <span id="counter">0</span>
+        </p>
+    </section>
+
+    <!-- ================= Слайдер ================= -->
+    <section class="wrap section" id="slider">
+        <h2>Что можно увидеть в телескоп</h2>
+        <p class="section__lead">Слайды переключаются сами каждые 5 секунд, но можно и вручную.</p>
+
+        <div class="slider" id="sliderBox">
+            <div class="slider__viewport">
+                <div class="slider__track" id="sliderTrack">
+
+                    <article class="slide">
+                        <img class="slide__img" src="img/saturn.jpg" alt="Сатурн">
+                        <div class="slide__body">
+                            <h3 class="slide__title">Сатурн</h3>
+                            <p class="slide__text">
+                                Кольца видны уже в телескоп с диаметром 70 мм.
+                                Лучшее время — противостояние, раз в год.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="slide">
+                        <img class="slide__img" src="img/luna.jpg" alt="Луна">
+                        <div class="slide__body">
+                            <h3 class="slide__title">Луна</h3>
+                            <p class="slide__text">
+                                Самый простой объект для первых наблюдений.
+                                Интереснее смотреть не в полнолуние, а в фазе.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="slide">
+                        <img class="slide__img" src="img/teleskop.jpg" alt="Телескоп ночью">
+                        <div class="slide__body">
+                            <h3 class="slide__title">Телескоп</h3>
+                            <p class="slide__text">
+                                Перед выездом телескопу нужно дать остыть —
+                                иначе изображение «плывёт» из-за тёплого воздуха.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="slide">
+                        <img class="slide__img" src="img/planety.jpg" alt="Планеты">
+                        <div class="slide__body">
+                            <h3 class="slide__title">Планеты</h3>
+                            <p class="slide__text">
+                                Юпитер и его четыре спутника видно даже в бинокль,
+                                если закрепить его на штативе.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="slide">
+                        <img class="slide__img" src="img/nebo.jpg" alt="Млечный Путь">
+                        <div class="slide__body">
+                            <h3 class="slide__title">Млечный Путь</h3>
+                            <p class="slide__text">
+                                Лучше всего виден за городом. Глазам нужно
+                                минут 20, чтобы привыкнуть к темноте.
+                            </p>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+
+            <button class="slider__btn slider__btn--prev" id="prevBtn" type="button" aria-label="Назад">‹</button>
+            <button class="slider__btn slider__btn--next" id="nextBtn" type="button" aria-label="Вперёд">›</button>
+
+            <div class="slider__dots" id="sliderDots"></div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <p>Лабораторная работа №3 — асинхронный интерфейс на чистом JS. ОмГТУ, 2026.</p>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

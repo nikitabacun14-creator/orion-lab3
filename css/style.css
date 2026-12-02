@@ -1,0 +1,364 @@
+/* Лабораторная работа 3 — стили */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    color: #e8edff;
+    background-color: #080c1e;
+    background-image: radial-gradient(circle at 20% 0%, rgba(90, 120, 255, 0.16), transparent 45%),
+                      radial-gradient(circle at 90% 20%, rgba(255, 198, 92, 0.08), transparent 40%);
+}
+
+.wrap {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- шапка --- */
+
+.header {
+    background-color: rgba(6, 10, 26, 0.9);
+    border-bottom: 1px solid #1f2a52;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+}
+
+.header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 14px;
+    padding-bottom: 14px;
+}
+
+.header__logo {
+    font-weight: bold;
+    font-size: 18px;
+    letter-spacing: 0.5px;
+}
+
+.header__nav a {
+    color: #b9c5ea;
+    text-decoration: none;
+    margin-left: 18px;
+    font-size: 15px;
+}
+
+.header__nav a:hover {
+    color: #ffc65c;
+}
+
+/* --- секции --- */
+
+.section {
+    padding-top: 50px;
+    padding-bottom: 40px;
+}
+
+.section h1 {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.section h2 {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.section__lead {
+    color: #a8b4d6;
+    max-width: 700px;
+    margin-bottom: 26px;
+}
+
+.section__hint {
+    margin-top: 14px;
+    font-size: 14px;
+    color: #a8b4d6;
+}
+
+/* --- форма --- */
+
+.form {
+    background-color: rgba(22, 30, 62, 0.75);
+    border: 1px solid #263259;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 28px;
+}
+
+.form__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.form__field {
+    flex: 1 1 220px;
+}
+
+.form__label {
+    display: block;
+    font-size: 14px;
+    color: #a8b4d6;
+    margin-bottom: 6px;
+}
+
+.form__input {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 15px;
+    color: #e8edff;
+    background-color: #0d1330;
+    border: 1px solid #2c3a6b;
+    border-radius: 6px;
+}
+
+.form__input:focus {
+    border-color: #7f9cff;
+    outline: none;
+}
+
+/* подсветка поля с ошибкой */
+.form__input--error {
+    border-color: #ff5c6c;
+    background-color: #2a1220;
+}
+
+.form__error {
+    min-height: 18px;
+    margin-top: 4px;
+    font-size: 13px;
+    color: #ff8b97;
+}
+
+.form__actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-top: 8px;
+}
+
+.button {
+    padding: 10px 26px;
+    font-size: 15px;
+    font-weight: bold;
+    color: #201703;
+    background-color: #ffc65c;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.button:hover {
+    background-color: #ffd98a;
+}
+
+.form__message {
+    font-size: 14px;
+    color: #7de3a1;
+}
+
+.form__message--error {
+    color: #ff8b97;
+}
+
+/* --- таблица --- */
+
+.table-wrap {
+    overflow-x: auto;
+    border: 1px solid #263259;
+    border-radius: 10px;
+}
+
+.table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    font-size: 15px;
+    background-color: #0c1230;
+}
+
+.table th,
+.table td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid #1f2a52;
+}
+
+.table thead th {
+    background-color: #182452;
+    font-size: 14px;
+    color: #c8d3f2;
+}
+
+.table tbody tr:nth-child(odd) {
+    background-color: #101838;
+}
+
+.table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.table__empty {
+    color: #8f9cc2;
+    text-align: center;
+}
+
+.remove {
+    padding: 5px 12px;
+    font-size: 13px;
+    color: #ffd3d8;
+    background-color: #46192a;
+    border: 1px solid #7a2a3f;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.remove:hover {
+    background-color: #5d2035;
+}
+
+/* --- слайдер --- */
+
+.slider {
+    position: relative;
+    border: 1px solid #263259;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: #0b1028;
+}
+
+.slider__viewport {
+    overflow: hidden;
+}
+
+.slider__track {
+    display: flex;
+    transition: transform 0.5s ease;
+}
+
+.slide {
+    flex: 0 0 100%;
+    position: relative;
+}
+
+.slide__img {
+    display: block;
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    opacity: 0.85;
+}
+
+.slide__body {
+    padding: 18px 22px 26px;
+}
+
+.slide__title {
+    font-size: 21px;
+    margin-bottom: 8px;
+}
+
+.slide__text {
+    color: #a8b4d6;
+    max-width: 640px;
+}
+
+.slider__btn {
+    position: absolute;
+    top: 45%;
+    width: 44px;
+    height: 44px;
+    margin-top: -22px;
+    font-size: 26px;
+    line-height: 1;
+    color: #ffffff;
+    background-color: rgba(8, 12, 30, 0.65);
+    border: 1px solid #3a4a82;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.slider__btn:hover {
+    background-color: rgba(255, 198, 92, 0.85);
+    color: #201703;
+}
+
+.slider__btn--prev {
+    left: 14px;
+}
+
+.slider__btn--next {
+    right: 14px;
+}
+
+.slider__dots {
+    display: flex;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 0 16px;
+}
+
+.slider__dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: #37436e;
+    border: none;
+    cursor: pointer;
+}
+
+.slider__dot--active {
+    background-color: #ffc65c;
+    transform: scale(1.25);
+}
+
+/* --- подвал --- */
+
+.footer {
+    padding: 30px 20px 50px;
+    text-align: center;
+    font-size: 14px;
+    color: #8f9cc2;
+    border-top: 1px solid #1f2a52;
+}
+
+/* --- адаптивность --- */
+
+@media (max-width: 640px) {
+    .section h1 {
+        font-size: 26px;
+    }
+
+    .section h2 {
+        font-size: 22px;
+    }
+
+    .slide__img {
+        height: 220px;
+    }
+
+    .slider__btn {
+        width: 36px;
+        height: 36px;
+        margin-top: -18px;
+        font-size: 22px;
+    }
+
+    .header__nav a {
+        margin-left: 0;
+        margin-right: 14px;
+    }
+}
